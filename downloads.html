@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="current">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QA Playground — Downloads</title>
+  <meta name="description" content="Practice verifying file downloads, generated files, and new-tab opens." />
+    <link rel="stylesheet" href="/assets/tokens.css" />
+    <link rel="stylesheet" href="/assets/base.css" />
+  <link rel="stylesheet" href="qa-playground.css">
+    <link rel="icon" type="image/png" href="/assets/favicon.png" />
+<link rel="stylesheet" href="/assets/themes.css" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+<link rel="canonical" href="https://qa.332321.xyz/downloads.html" />
+    <meta property="og:url" content="https://qa.332321.xyz/downloads.html" />
+    <meta property="og:image" content="https://qa.332321.xyz/assets/og-image.png" />
+    <meta name="twitter:image" content="https://qa.332321.xyz/assets/og-image.png" />
+    <meta property="og:site_name" content="Aravinth" />
+    <meta property="og:title" content="QA Playground — Downloads" />
+    <meta name="twitter:title" content="QA Playground — Downloads" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:description" content="Practice verifying file downloads, generated files, and new-tab opens." />
+    <meta name="twitter:description" content="Practice verifying file downloads, generated files, and new-tab opens." />
+<script>
+            /* site-theme:applies-before-paint */
+            (function () {
+                try {
+                    var THEMES = [
+                        'current', 'light', 'amber', 'teal', 'charcoal',
+                        'greenish', 'colorful', 'sunset', 'nord', 'cyberpunk'
+                    ];
+                    var saved = localStorage.getItem('site-theme');
+                    // Validate before applying. An unknown value would fall
+                    // through to the default tokens -- an unpainted page --
+                    // and, because the switcher only reads valid keys, it
+                    // would never be repaired. The switcher writes the
+                    // resolved value back, so an invalid one self-heals.
+                    if (saved && THEMES.indexOf(saved) !== -1) {
+                        document.documentElement.setAttribute('data-theme', saved);
+                    } else if (
+                        window.matchMedia &&
+                        window.matchMedia('(prefers-color-scheme: light)').matches
+                    ) {
+                        document.documentElement.setAttribute('data-theme', 'light');
+                    } else {
+                        document.documentElement.setAttribute('data-theme', 'current');
+                    }
+                } catch (e) {
+                    /* storage unavailable -- the default theme is fine */
+                }
+            })();
+        </script>
+    <link rel="stylesheet" href="/assets/shell.css">
+</head>
+<body>
+  <main class="container">
+    <h1>File Downloads</h1>
+    <p class="note">Practice verifying file downloads: check the filename, the content, and that the download event fires.</p>
+
+    <div class="field-grid">
+    <div class="field-group">
+      <h2>Direct link download</h2>
+      <p class="note">A plain anchor with the download attribute.</p>
+      <a id="downloadCsv" class="action" href="assets/sample.csv" download>Download sample.csv</a>
+    </div>
+
+    <div class="field-group">
+      <h2>Button-triggered download (generated file)</h2>
+      <p class="note">Generates a text file in the browser and downloads it.</p>
+      <button id="generateBtn" onclick="generateDownload()">Generate &amp; Download report.txt</button>
+    </div>
+
+    <div class="field-group">
+      <h2>Open in new tab</h2>
+      <p class="note">Opens a text file in a new tab (not a download).</p>
+      <a class="action" href="assets/sample.txt" target="_blank" rel="noopener">Open sample.txt</a>
+    </div>
+    </div>
+    <details class="verify">
+      <summary>What to verify</summary>
+      <ul>
+        <li>The link downloads a file with the expected filename.</li>
+        <li>The generated file downloads fresh content each time.</li>
+        <li>The new-tab link opens without navigating the current page.</li>
+      </ul>
+    </details>
+  </main>
+  <script src="qa-playground.js"></script>
+  <script>
+    function generateDownload() {
+      var content = 'QA Playground report\nGenerated: ' + new Date().toISOString() + '\n';
+      var blob = new Blob([content], { type: 'text/plain' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'report.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+<footer class="site-frame-foot">
+    <div class="sf-foot-inner">
+        <span class="sf-foot-brand">Aravinth<span>.</span></span>
+        <nav aria-label="Site footer">
+            <a href="https://tools.332321.xyz/">All tools</a>
+            <a href="https://github.com/Aravinth-Earth/qa-playground" target="_blank" rel="noopener">Source</a>
+            <a class="sf-foot-link" href="/privacy.html">Privacy</a>
+        </nav>
+    </div>
+</footer>
+</body>
+</html>
