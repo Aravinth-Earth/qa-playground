@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-theme="current">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — QA Playground</title>
+<meta name="description" content="What QA Playground stores: a saved palette and the practice storage page's own keys, on this device only.">
+<link rel="canonical" href="https://qa.332321.xyz/privacy.html">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/themes.css">
+<link rel="stylesheet" href="/assets/a11y.css">
+<link rel="stylesheet" href="/assets/shell.css">
+<style>
+  body { min-height: 100svh; display: flex; flex-direction: column; }
+  main { flex: 1 0 auto; }
+  .wrap { width: min(720px, 100% - 2.5rem); margin: 0 auto; padding: clamp(2.5rem, 6vw, 4rem) 0; }
+  h1 { margin: 0 0 1rem; font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -.03em; }
+  p { color: var(--text-secondary); line-height: 1.75; }
+  p strong { color: var(--text-primary); }
+  code { font-family: var(--font-mono); font-size: .9em; }
+</style>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('site-theme');
+      if (saved) document.documentElement.setAttribute('data-theme', saved);
+      else if (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches)
+        document.documentElement.setAttribute('data-theme', 'light');
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<main id="main">
+  <div class="wrap">
+    <h1>Privacy</h1>
+    <p><strong>Everything stays on this device.</strong> QA Playground is a practice site for test automation. It has no accounts, no cookies, no analytics and no third-party scripts.</p>
+    <p>On every page a small inline script reads your saved palette from <code>localStorage</code> under <code>site-theme</code>. That key is only read; this site never writes it.</p>
+    <p>The Web Storage page (<code>storage.html</code>) is itself an exercise. Only when you press its controls does it write <code>qa.local.count</code> and <code>qa.saved.value</code> to <code>localStorage</code>, and <code>qa.session.count</code> to <code>sessionStorage</code>. It also displays what this origin currently holds. Clearing site data removes all of it.</p>
+    <p><code>api-mock.html</code> fetches <code>data.json</code> from this same origin when you press Load. That is an ordinary GET for a static file; nothing is sent anywhere else.</p>
+    <p>Forms and uploads are handled inside the page: an uploaded file is read in your browser and is not sent to a server.</p>
+    <p>Nothing leaves this origin. The footer links out to <a href="https://tools.332321.xyz/">tools.332321.xyz</a> and <a href="https://github.com/Aravinth-Earth/qa-playground" target="_blank" rel="noopener">GitHub</a>; following those leaves this site and is governed by their terms.</p>
+  </div>
+</main>
+<footer class="site-frame-foot">
+    <div class="sf-foot-inner">
+        <span class="sf-foot-brand">Aravinth<span>.</span></span>
+        <nav aria-label="Site footer">
+            <a href="https://tools.332321.xyz/">All tools</a>
+            <a href="https://github.com/Aravinth-Earth/qa-playground" target="_blank" rel="noopener">Source</a>
+            <a class="sf-foot-link" href="/privacy.html">Privacy</a>
+        </nav>
+    </div>
+</footer>
+</body>
+</html>
