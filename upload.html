@@ -83,7 +83,7 @@
         <h2>Simulated upload</h2>
         <p class="note">Click Upload to simulate progress for each queued file. No data leaves the browser.</p>
         <button id="uploadBtn" onclick="startUpload()">Upload all</button>
-        <button onclick="clearFiles()">Clear</button>
+        <button onclick="clearFiles()" data-e="qa:upload:clear">Clear</button>
       </div>
     </div>
     <details class="verify">
@@ -186,5 +186,6 @@
         </nav>
     </div>
 </footer>
+<script src="/e.js" defer></script>
 </body>
 </html>

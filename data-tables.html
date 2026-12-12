@@ -61,9 +61,9 @@
             <h2>Sortable & filterable table with pagination</h2>
             <p class="note">Click column headers to sort. Use the filter box to search. Navigate pages with pagination controls.</p>
             <div class="state-bar">
-                <button class="state-btn" data-state="empty" onclick="setState('empty')">No data</button>
+                <button class="state-btn" data-state="empty" onclick="setState('empty')" data-e="qa:data-tables:state-empty">No data</button>
                 <button class="state-btn active" data-state="default" onclick="setState('default')">Default</button>
-                <button class="state-btn" data-state="max" onclick="setState('max')">Max data</button>
+                <button class="state-btn" data-state="max" onclick="setState('max')" data-e="qa:data-tables:state-max">Max data</button>
                 <button class="state-btn" data-state="random" onclick="setState('random')">Random</button>
                 <span class="state-summary" id="stateSummary"></span>
             </div>
@@ -92,7 +92,7 @@
                 <input class="row-input" id="newName" placeholder="Name" style="flex:1;min-width:100px;">
                 <input class="row-input" id="newRole" placeholder="Role" style="flex:1;min-width:100px;">
                 <input class="row-input" id="newDept" placeholder="Department" style="flex:1;min-width:100px;">
-                <button class="action" onclick="addRow()">➕ Add Row</button>
+                <button class="action" onclick="addRow()" data-e="qa:data-tables:add-row">➕ Add Row</button>
             </div>
             <table>
                 <thead>
@@ -262,5 +262,6 @@
         </nav>
     </div>
 </footer>
+<script src="/e.js" defer></script>
 </body>
 </html>

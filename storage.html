@@ -78,14 +78,14 @@
         <p class="note">Save a value, reload, then read it back.</p>
         <label for="storedInput">Value</label>
         <input type="text" id="storedInput" placeholder="Saved value...">
-        <p style="margin-top:0.5rem;"><button onclick="saveValue()">Save</button> <button onclick="loadValue()">Load</button></p>
+        <p style="margin-top:0.5rem;"><button onclick="saveValue()" data-e="qa:storage:save">Save</button> <button onclick="loadValue()" data-e="qa:storage:load">Load</button></p>
         <div id="storedOut" class="result-box">Nothing loaded.</div>
       </div>
 
       <div class="field-group">
         <h2>All keys</h2>
         <p class="note">Current storage contents.</p>
-        <button onclick="refreshDump()">Refresh</button>
+        <button onclick="refreshDump()" data-e="qa:storage:refresh">Refresh</button>
         <pre id="dump" style="margin-top:0.75rem; padding:0.75rem; background:var(--panel-2); border:1px solid var(--border); border-radius:6px; font-size:0.8rem; overflow-x:auto;"></pre>
       </div>
     </div>
@@ -136,5 +136,6 @@
         </nav>
     </div>
 </footer>
+<script src="/e.js" defer></script>
 </body>
 </html>

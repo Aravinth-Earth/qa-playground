@@ -60,7 +60,7 @@
         <div class="field-grid">
         <div class="field-group">
             <h2>Free text box</h2>
-            <input type="text" name="inputField1" autocomplete="off" placeholder="Type anything...">
+            <input type="text" name="inputField1" autocomplete="off" placeholder="Type anything..." data-e="qa:inputs:fill">
         </div>
 
         <div class="field-group">
@@ -102,13 +102,13 @@
 
         <div class="field-group">
             <h2>File upload</h2>
-            <input type="file" name="fileUpload" accept=".txt,.pdf,.png,.jpg" aria-label="File upload">
+            <input type="file" name="fileUpload" accept=".txt,.pdf,.png,.jpg" aria-label="File upload" data-e="qa:inputs:upload">
         </div>
 
         <div class="field-group">
             <h2>Range slider</h2>
             <p class="note">Value: <span id="rangeVal">50</span></p>
-            <input type="range" name="rangeSlider" min="0" max="100" value="50" aria-label="Range slider" oninput="document.getElementById('rangeVal').textContent=this.value">
+            <input type="range" name="rangeSlider" min="0" max="100" value="50" aria-label="Range slider" oninput="document.getElementById('rangeVal').textContent=this.value" data-e="qa:inputs:slide">
         </div>
 
         <div class="field-group">
@@ -154,5 +154,6 @@
         </nav>
     </div>
 </footer>
+<script src="/e.js" defer></script>
 </body>
 </html>

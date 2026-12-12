@@ -106,7 +106,7 @@
 
                 <div class="radio-group">
                     <label style="margin-bottom:0.5rem;">Gender</label>
-                    <label><input type="radio" name="gender" value="male"> Male</label>
+                    <label><input type="radio" name="gender" value="male" data-e="qa:forms:select-gender"> Male</label>
                     <label><input type="radio" name="gender" value="female"> Female</label>
                     <label><input type="radio" name="gender" value="other"> Other</label>
                     <label><input type="radio" name="gender" value="prefer-not" checked> Prefer not to say</label>
@@ -114,7 +114,7 @@
 
                 <div class="checkbox-group">
                     <label class="required" style="margin-bottom:0.5rem;">Skills (select at least one)</label>
-                    <label><input type="checkbox" name="skills" value="selenium"> Selenium</label>
+                    <label><input type="checkbox" name="skills" value="selenium" data-e="qa:forms:select-skill"> Selenium</label>
                     <label><input type="checkbox" name="skills" value="cypress"> Cypress</label>
                     <label><input type="checkbox" name="skills" value="playwright"> Playwright</label>
                     <label><input type="checkbox" name="skills" value="appium"> Appium</label>
@@ -133,7 +133,7 @@
             <div class="success-box" id="successBox">
                 <h3>✅ Registration Submitted!</h3>
                 <p id="submittedData" style="color:#8b949e;font-size:0.85rem;"></p>
-                <button onclick="resetForm()" style="margin-top:0.75rem;background:#21262d;color:#c9d1d9;">Submit Another</button>
+                <button onclick="resetForm()" style="margin-top:0.75rem;background:#21262d;color:#c9d1d9;" data-e="qa:forms:reset">Submit Another</button>
             </div>
         </div>
         <details class="verify">
@@ -249,5 +249,6 @@
         </nav>
     </div>
 </footer>
+<script src="/e.js" defer></script>
 </body>
 </html>

@@ -66,7 +66,7 @@
             <label class="check"><input type="checkbox" name="interest" value="science"> Science</label>
             <label class="check"><input type="checkbox" name="interest" value="art"> Art & Design</label>
             <label class="check"><input type="checkbox" name="interest" value="music"> Music</label>
-            <button onclick="showCheckboxSelection()">Show Selected</button>
+            <button onclick="showCheckboxSelection()" data-e="qa:selection:show-selected">Show Selected</button>
             <div id="selectedResult" class="result-box">None selected</div>
         </div>
 
@@ -96,7 +96,7 @@
         <div class="field-group">
             <h2>Multi-select listbox</h2>
             <p class="note">Ctrl/Cmd + click to select multiple</p>
-            <select name="skills" multiple aria-label="Skills">
+            <select name="skills" multiple aria-label="Skills" data-e="qa:selection:select-skills">
                 <option value="selenium">Selenium</option>
                 <option value="cypress">Cypress</option>
                 <option value="playwright">Playwright</option>
@@ -108,7 +108,7 @@
 
         <div class="field-group">
             <h2>Optgroup dropdown</h2>
-            <select name="framework" aria-label="Framework">
+            <select name="framework" aria-label="Framework" data-e="qa:selection:select-framework">
                 <option value="">-- Choose framework --</option>
                 <optgroup label="JavaScript">
                     <option value="cypress">Cypress</option>
@@ -169,5 +169,6 @@
         </nav>
     </div>
 </footer>
+<script src="/e.js" defer></script>
 </body>
 </html>
