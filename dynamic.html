@@ -61,7 +61,7 @@
         <div class="field-group">
             <h2>Loading spinner</h2>
             <p class="note">Click to show a loading spinner for 3 seconds, then reveal content.</p>
-            <button onclick="showSpinner()" data-delay="3000">Load Data</button>
+            <button onclick="showSpinner()" data-delay="3000" data-e="qa:dynamic:load-data">Load Data</button>
             <div class="spinner" id="loadingSpinner"></div>
             <div id="spinnerResult" style="margin-top:0.5rem;color:#8b949e;font-size:0.85rem;"></div>
         </div>
@@ -69,7 +69,7 @@
         <div class="field-group">
             <h2>Delayed element (appears after N seconds)</h2>
             <p class="note">Element appears 2 seconds after clicking.</p>
-            <button onclick="showDelayed()" data-delay="2000">Show Delayed Element</button>
+            <button onclick="showDelayed()" data-delay="2000" data-e="qa:dynamic:show-delayed">Show Delayed Element</button>
             <div id="delayedBox" class="delayed-box">
                 <p>I appeared after 2 seconds! Test your implicit/explicit wait handling.</p>
                 <input type="text" id="delayedInput" placeholder="Type in delayed field..." style="width:100%;margin-top:0.5rem;padding:0.5rem;background:#0d1117;border:1px solid #30363d;border-radius:4px;color:#c9d1d9;">
@@ -88,7 +88,7 @@
         <div class="field-group">
             <h2>Progress bar</h2>
             <p class="note">Click to simulate a loading progress from 0% to 100%.</p>
-            <button onclick="startProgress()">Start Progress</button>
+            <button onclick="startProgress()" data-e="qa:dynamic:start-progress">Start Progress</button>
             <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
             <p id="progressText" style="text-align:right;font-size:0.85rem;color:#8b949e;margin-top:0.25rem;">0%</p>
         </div>
@@ -224,5 +224,6 @@
         </nav>
     </div>
 </footer>
+<script src="/e.js" defer></script>
 </body>
 </html>

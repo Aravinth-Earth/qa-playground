@@ -61,18 +61,18 @@
     <div class="field-grid">
     <div class="field-group">
       <h2>Ticket form (has issues)</h2>
-      <input type="text" placeholder="Full name">
+      <input type="text" placeholder="Full name" data-e="qa:accessibility:fill-name">
       <p style="margin:0.5rem 0;">Email</p>
       <input type="text" id="a11yEmail">
       <p style="margin:0.5rem 0; color:#2b3038; background:#161b22;">Low contrast helper text that is hard to read.</p>
-      <div style="margin-top:0.5rem; color:#58a6ff; cursor:pointer;" onclick="submitFake()">Submit ticket (looks like a link)</div>
+      <div style="margin-top:0.5rem; color:#58a6ff; cursor:pointer;" onclick="submitFake()" data-e="qa:accessibility:submit">Submit ticket (looks like a link)</div>
       <div id="fakeResult" style="margin-top:0.5rem; color:#da3633;"></div>
     </div>
 
     <div class="field-group">
       <h2>Keyboard traps &amp; order</h2>
       <p class="note">There is a focusable element placed out of visual order, and a control with no visible focus indicator.</p>
-      <button tabindex="5">Focus order 5</button>
+      <button tabindex="5" data-e="qa:accessibility:focus-order">Focus order 5</button>
       <button tabindex="2" style="outline:none;">No focus outline</button>
       <button tabindex="1">Focus order 1</button>
     </div>
@@ -121,5 +121,6 @@
         </nav>
     </div>
 </footer>
+<script src="/e.js" defer></script>
 </body>
 </html>

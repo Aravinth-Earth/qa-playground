@@ -60,7 +60,7 @@
         <div class="field-grid">
         <div class="field-group">
             <h2>Modal dialog</h2>
-            <button onclick="openModal()">Open Modal</button>
+            <button onclick="openModal()" data-e="qa:interactive:open-modal">Open Modal</button>
         </div>
 
         <div class="field-group">
@@ -97,14 +97,14 @@
 
         <div class="field-group">
             <h2>Toast notifications</h2>
-            <button onclick="toast('Success! Operation completed.')">Success Toast</button>
+            <button onclick="toast('Success! Operation completed.')" data-e="qa:interactive:toast-success">Success Toast</button>
             <button class="error-btn" onclick="toast('Error! Something went wrong.', true)">Error Toast</button>
         </div>
 
         <div class="field-group">
             <h2>Accordion (click to expand)</h2>
             <div>
-                <button class="accordion-btn" onclick="toggleAccordion(this)">Section 1 — Introduction</button>
+                <button class="accordion-btn" onclick="toggleAccordion(this)" data-e="qa:interactive:accordion">Section 1 — Introduction</button>
                 <div class="accordion-content">This is the content of section 1. It reveals on click. You can test clicking to expand and collapsing other sections.</div>
                 <button class="accordion-btn" onclick="toggleAccordion(this)">Section 2 — Setup Instructions</button>
                 <div class="accordion-content">Follow these steps to configure the test environment. Make sure dependencies are installed before running tests.</div>
@@ -226,5 +226,6 @@
         </nav>
     </div>
 </footer>
+<script src="/e.js" defer></script>
 </body>
 </html>

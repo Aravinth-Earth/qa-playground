@@ -78,19 +78,19 @@
         <div class="field-group">
             <h2>New window / tab</h2>
             <p class="note">Click to open a page in a new window. Test window switching and focus handling.</p>
-            <button onclick="window.open('inputs.html', 'qaWindow', 'width=600,height=500')">Open New Window</button>
+            <button onclick="window.open('inputs.html', 'qaWindow', 'width=600,height=500')" data-e="qa:frames:open-window">Open New Window</button>
         </div>
 
         <div class="field-group">
             <h2>Link that opens new tab</h2>
             <p class="note">A standard <code>target="_blank"</code> link.</p>
-            <a href="index.html" target="_blank" rel="noopener">Open QA Playground in new tab</a>
+            <a href="index.html" target="_blank" rel="noopener" data-e="qa:frames:open-tab">Open QA Playground in new tab</a>
         </div>
 
         <div class="field-group">
             <h2>Popup (window.open)</h2>
             <p class="note">Small popup window for testing popup handling.</p>
-            <button onclick="window.open('inputs.html', 'popupWindow', 'width=400,height=400,menubar=no,toolbar=no,location=no')">Open Popup</button>
+            <button onclick="window.open('inputs.html', 'popupWindow', 'width=400,height=400,menubar=no,toolbar=no,location=no')" data-e="qa:frames:open-popup">Open Popup</button>
         </div>
         </div>
         <details class="verify">
@@ -114,5 +114,6 @@
         </nav>
     </div>
 </footer>
+<script src="/e.js" defer></script>
 </body>
 </html>
