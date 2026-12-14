@@ -216,7 +216,7 @@
             const gender = document.querySelector('input[name="gender"]:checked');
 
             if (!allValid) {
-                failed.forEach(function (r) { QA.track('qa:validate_fail', r); });
+                QA.track('qa:validate_fail', failed.length === 1 ? failed[0] : 'multiple');
                 return false;
             }
 

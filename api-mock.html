@@ -107,7 +107,7 @@
         return;
       }
       try {
-        QA.track('qa:api_call', 'data.json');
+        QA.track('qa:api_call', 'local_json');
         var res = await fetch('data.json');
         if (!res.ok) throw new Error('HTTP ' + res.status);
         var data = await res.json();
