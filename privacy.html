@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy — QA Playground</title>
-<meta name="description" content="What QA Playground stores: a saved palette and the practice storage page's own keys, on this device only.">
+<meta name="description" content="What QA Playground stores: a saved palette, the practice storage keys, and an aggregate page-view counter on this origin.">
 <link rel="canonical" href="https://qa.332321.xyz/privacy.html">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -37,12 +37,13 @@
 <main id="main">
   <div class="wrap">
     <h1>Privacy</h1>
-    <p><strong>Everything stays on this device.</strong> QA Playground is a practice site for test automation. It has no accounts, no cookies, no analytics and no third-party scripts.</p>
+    <p><strong>Your practice data stays on this device.</strong> QA Playground is a practice site for test automation. It has no accounts, no cookies and no third-party scripts. It does keep one first-party page-view counter, served from this site's own origin: <code>/e.js</code> sends counts to <code>/e</code>. There is no cookie and no identifier, no third-party host, and only aggregate counts are kept.</p>
+    <p>That counter records the page path, element clicks, exercise and tab outcomes, a coarse dwell bucket, the referrer host, and broad browser, OS, device, language and country categories. These are aggregate counts, never a transcript of what you type: no form values are ever sent, including on the forms and upload pages.</p>
     <p>On every page a small inline script reads your saved palette from <code>localStorage</code> under <code>site-theme</code>. That key is only read; this site never writes it.</p>
     <p>The Web Storage page (<code>storage.html</code>) is itself an exercise. Only when you press its controls does it write <code>qa.local.count</code> and <code>qa.saved.value</code> to <code>localStorage</code>, and <code>qa.session.count</code> to <code>sessionStorage</code>. It also displays what this origin currently holds. Clearing site data removes all of it.</p>
     <p><code>api-mock.html</code> fetches <code>data.json</code> from this same origin when you press Load. That is an ordinary GET for a static file; nothing is sent anywhere else.</p>
     <p>Forms and uploads are handled inside the page: an uploaded file is read in your browser and is not sent to a server.</p>
-    <p>Nothing leaves this origin. The footer links out to <a href="https://tools.332321.xyz/">tools.332321.xyz</a> and <a href="https://github.com/Aravinth-Earth/qa-playground" target="_blank" rel="noopener">GitHub</a>; following those leaves this site and is governed by their terms.</p>
+    <p>No data is sent to another origin. The footer links out to <a href="https://tools.332321.xyz/">tools.332321.xyz</a> and <a href="https://github.com/Aravinth-Earth/qa-playground" target="_blank" rel="noopener">GitHub</a>; following those leaves this site and is governed by their terms.</p>
   </div>
 </main>
 <footer class="site-frame-foot">

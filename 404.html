@@ -21,5 +21,12 @@
   <p>This address does not exist on qa.332321.xyz.</p>
   <p><a href="https://www.332321.xyz/">Go to 332321.xyz</a></p>
 </main>
+<script>
+  /* Deferred /e.js runs before DOMContentLoaded, so the guard is satisfied here. */
+  window.addEventListener('DOMContentLoaded', function () {
+    if (typeof window.insights === 'function') window.insights('qa:dead_end', '404');
+  });
+</script>
+<script src="/e.js" defer></script>
 </body>
 </html>

@@ -155,6 +155,7 @@
             var btn = e.target.closest('button');
             if (!btn) return;
             var track = btn.dataset.track;
+            QA.track('qa:track_filter', track);
             Array.prototype.forEach.call(this.querySelectorAll('button'), function (b) {
                 b.classList.toggle('active', b === btn);
             });

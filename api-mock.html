@@ -97,24 +97,29 @@
       var delay = opts.delay != null ? opts.delay : defaultDelay;
       var fail = opts.fail != null ? opts.fail : defaultFail;
       reset();
+      QA.exStart('api');
       document.getElementById('spinner').classList.add('show');
       await sleep(delay);
       document.getElementById('spinner').classList.remove('show');
       if (fail) {
         document.getElementById('errorBox').classList.add('show');
+        QA.track('qa:api_fail', 'flag');
         return;
       }
       try {
+        QA.track('qa:api_call', 'local_json');
         var res = await fetch('data.json');
         if (!res.ok) throw new Error('HTTP ' + res.status);
         var data = await res.json();
         renderUsers(data.users);
       } catch (e) {
         document.getElementById('errorBox').classList.add('show');
+        QA.track('qa:api_fail', e && /^HTTP/.test(e.message) ? 'http' : 'net');
       }
     }
 
     function renderUsers(users) {
+      QA.exDone('api');
       var rows = users.map(function (u) {
         return '<tr><td>' + escapeHtml(u.id) + '</td><td>' + escapeHtml(u.name) + '</td><td>' +
           escapeHtml(u.role) + '</td><td>' + (u.active ? 'active' : 'inactive') + '</td></tr>';

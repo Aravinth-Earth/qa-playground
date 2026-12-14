@@ -131,12 +131,24 @@
     }
 
     function addFiles(fileList) {
+      if (fileList && fileList.length) QA.exStart('upload');
       var rejected = [];
+      var failReasons = [];
       Array.prototype.forEach.call(fileList, function (f) {
-        if (ACCEPTED.indexOf(f.type) === -1) { rejected.push(f.name + ' (unsupported type)'); return; }
-        if (f.size > MAX_BYTES) { rejected.push(f.name + ' (too large)'); return; }
+        if (ACCEPTED.indexOf(f.type) === -1) {
+          if (failReasons.indexOf('file_type') === -1) failReasons.push('file_type');
+          rejected.push(f.name + ' (unsupported type)');
+          return;
+        }
+        if (f.size > MAX_BYTES) {
+          if (failReasons.indexOf('file_size') === -1) failReasons.push('file_size');
+          rejected.push(f.name + ' (too large)');
+          return;
+        }
         queue.push(f);
       });
+      if (failReasons.length === 1) QA.track('qa:validate_fail', failReasons[0]);
+      else if (failReasons.length > 1) QA.track('qa:validate_fail', 'multiple');
       document.getElementById('rejected').innerHTML = rejected.length
         ? '<div class="reject">Rejected: ' + rejected.map(escapeHtml).join(', ') + '</div>' : '';
       render();
@@ -164,6 +176,7 @@
     function clearFiles() { queue = []; render(); document.getElementById('rejected').innerHTML = ''; }
 
     function startUpload() {
+      if (queue.length) QA.exDone('upload');
       queue.forEach(function (f, i) {
         var p = 0;
         var timer = setInterval(function () {
