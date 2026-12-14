@@ -82,7 +82,7 @@
     <p class="note">Heading structure jumps from h1 to h4.</p>
     <img src="/assets/favicon.png" width="24" height="24">
 
-    <details style="margin-top:1rem;">
+    <details id="answerKey" style="margin-top:1rem;">
       <summary style="cursor:pointer; color:#58a6ff;">Answer key</summary>
       <ul style="margin:0.75rem 0 0 1.25rem; line-height:1.8;">
         <li>Name input has no associated label (placeholder only).</li>
@@ -108,7 +108,11 @@
   <script>
     function submitFake() {
       document.getElementById('fakeResult').textContent = 'Submitted (no form, no validation, no announcement).';
+      QA.exStart('a11y');
     }
+    document.getElementById('answerKey').addEventListener('toggle', function () {
+      if (this.open) QA.exDone('a11y');
+    });
   </script>
 <footer class="site-frame-foot">
     <div class="sf-foot-inner">

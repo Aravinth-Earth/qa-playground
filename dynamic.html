@@ -142,6 +142,7 @@
     <script src="qa-playground.js"></script>
     <script>
         function showSpinner() {
+            QA.exStart('spinner');
             const spinner = document.getElementById('loadingSpinner');
             const result = document.getElementById('spinnerResult');
             spinner.classList.add('show');
@@ -149,24 +150,28 @@
             setTimeout(() => {
                 spinner.classList.remove('show');
                 result.textContent = '✅ Data loaded successfully!';
+                QA.exDone('spinner');
             }, 3000);
         }
 
         function showDelayed() {
+            QA.exStart('delayed');
             const box = document.getElementById('delayedBox');
             box.classList.remove('show');
-            setTimeout(() => box.classList.add('show'), 2000);
+            setTimeout(() => { box.classList.add('show'); QA.exDone('delayed'); }, 2000);
         }
 
         function replaceElement() {
             const container = document.getElementById('staleContainer');
             container.innerHTML = '<p id="staleEl" style="padding:0.5rem;background:#1c2128;border-radius:4px;color:#58a6ff;">I am the NEW element. The old one is gone.</p>';
+            QA.exDone('stale');
         }
 
         let progressRunning = false;
         function startProgress() {
             if (progressRunning) return;
             progressRunning = true;
+            QA.exStart('progress');
             const fill = document.getElementById('progressFill');
             const text = document.getElementById('progressText');
             fill.style.width = '0%';
@@ -174,7 +179,7 @@
             let p = 0;
             const interval = setInterval(() => {
                 p += Math.random() * 8 + 2;
-                if (p >= 100) { p = 100; clearInterval(interval); progressRunning = false; }
+                if (p >= 100) { p = 100; clearInterval(interval); progressRunning = false; QA.exDone('progress'); }
                 fill.style.width = p + '%';
                 text.textContent = Math.round(p) + '%';
             }, 200);
@@ -195,6 +200,7 @@
                 div.textContent = `Item ${lazyIndex++} — Lorem ipsum dolor sit amet.`;
                 container.appendChild(div);
             }
+            QA.exDone('lazy');
         }
 
         document.getElementById('toggleConditional').addEventListener('change', function() {
@@ -202,6 +208,7 @@
         });
 
         function enableDelayed() {
+            QA.exStart('enable');
             const btn = document.getElementById('delayedBtn');
             btn.disabled = true;
             btn.style.opacity = '0.5';
@@ -210,6 +217,7 @@
                 btn.disabled = false;
                 btn.style.opacity = '1';
                 btn.textContent = 'I Am Now Enabled!';
+                QA.exDone('enable');
             }, 3000);
         }
     </script>

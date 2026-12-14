@@ -61,10 +61,10 @@
             <h2>Sortable & filterable table with pagination</h2>
             <p class="note">Click column headers to sort. Use the filter box to search. Navigate pages with pagination controls.</p>
             <div class="state-bar">
-                <button class="state-btn" data-state="empty" onclick="setState('empty')" data-e="qa:data-tables:state-empty">No data</button>
-                <button class="state-btn active" data-state="default" onclick="setState('default')">Default</button>
-                <button class="state-btn" data-state="max" onclick="setState('max')" data-e="qa:data-tables:state-max">Max data</button>
-                <button class="state-btn" data-state="random" onclick="setState('random')">Random</button>
+                <button class="state-btn" data-state="empty" onclick="setStateFromUi('empty')" data-e="qa:data-tables:state-empty">No data</button>
+                <button class="state-btn active" data-state="default" onclick="setStateFromUi('default')">Default</button>
+                <button class="state-btn" data-state="max" onclick="setStateFromUi('max')" data-e="qa:data-tables:state-max">Max data</button>
+                <button class="state-btn" data-state="random" onclick="setStateFromUi('random')">Random</button>
                 <span class="state-summary" id="stateSummary"></span>
             </div>
             <input type="text" class="filter-input" id="filterInput" placeholder="Filter by name, role, or department..." oninput="renderTable()">
@@ -163,6 +163,11 @@
             renderTable();
         }
 
+        function setStateFromUi(state) {
+            setState(state);
+            QA.track('qa:table_state', state);
+        }
+
         function getFiltered() {
             const q = document.getElementById('filterInput').value.toLowerCase();
             let data = allData.filter(d => !q || d.name.toLowerCase().includes(q) || d.role.toLowerCase().includes(q) || d.department.toLowerCase().includes(q));
@@ -243,6 +248,7 @@
             document.getElementById('newName').value = '';
             document.getElementById('newRole').value = '';
             document.getElementById('newDept').value = '';
+            QA.track('qa:table_add');
         }
 
         function removeRow(btn) {

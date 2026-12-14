@@ -200,6 +200,7 @@
         var taInput = document.getElementById('typeaheadInput');
         var taMenu = document.getElementById('typeaheadMenu');
         taInput.addEventListener('input', function () {
+            QA.exStart('typeahead');
             var q = this.value.toLowerCase();
             var items = FRAMEWORKS.filter(function (f) { return f.toLowerCase().indexOf(q) !== -1; });
             if (!q || !items.length) { taMenu.classList.remove('show'); taMenu.innerHTML = ''; return; }
@@ -211,9 +212,17 @@
                 taInput.value = e.target.textContent;
                 document.getElementById('typeaheadResult').textContent = 'Selected: ' + e.target.textContent;
                 taMenu.classList.remove('show');
+                QA.exDone('typeahead');
             }
         });
         document.addEventListener('click', function (e) { if (!e.target.closest('.typeahead')) taMenu.classList.remove('show'); });
+
+        var hoverMenu = document.querySelector('.hover-menu');
+        if (hoverMenu) hoverMenu.addEventListener('click', function (e) {
+            if (e.target.tagName === 'A' && e.target.getAttribute('href') === '#') {
+                QA.track('qa:dead_end', 'hash');
+            }
+        });
     </script>
 <footer class="site-frame-foot">
     <div class="sf-foot-inner">

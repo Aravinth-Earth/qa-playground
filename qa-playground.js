@@ -24,6 +24,45 @@
     toastTimer = setTimeout(function () { el.style.display = 'none'; }, 3000);
   }
 
+  /* Explicit telemetry. Every call goes through track(), which keeps the
+     window.insights guard in one place: the tracker is absent in local dev and
+     offline shells, and a bare call would throw and break the page. Values are
+     always static, bounded categories — never typed text or field contents. */
+  function track(name, value) {
+    if (typeof window.insights !== 'function') return;
+    if (value === undefined || value === null || value === '') window.insights(name);
+    else window.insights(name, String(value).toLowerCase());
+  }
+
+  /* Exercise funnels: start and done fire once per id per page load. An id that
+     started but never completed emits one abandon on pagehide or tab hide. */
+  var exStarted = {};
+  var exDoneFlags = {};
+  var exAbandoned = {};
+  function exStart(id) {
+    if (exStarted[id]) return;
+    exStarted[id] = true;
+    track('qa:ex_start', id);
+  }
+  function exDone(id) {
+    if (exDoneFlags[id]) return;
+    exDoneFlags[id] = true;
+    track('qa:ex_done', id);
+  }
+  function abandon() {
+    Object.keys(exStarted).forEach(function (id) {
+      if (exDoneFlags[id] || exAbandoned[id]) return;
+      exAbandoned[id] = true;
+      track('qa:ex_abandon', id);
+    });
+  }
+  if (typeof window.addEventListener === 'function') {
+    window.addEventListener('pagehide', abandon);
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden') abandon();
+    });
+  }
+
   /* Tracks name the skill a page drills, never a seniority level: a human and
      an agent writing the same test hit the same five problems. */
   var TRACKS = {
@@ -101,6 +140,7 @@
   window.toast = toast;
   window.QA = {
     escapeHtml: escapeHtml, sleep: sleep, toast: toast, mountLayout: mountLayout,
-    TRACKS: TRACKS, MODULES: MODULES
+    TRACKS: TRACKS, MODULES: MODULES,
+    track: track, exStart: exStart, exDone: exDone
   };
 })();

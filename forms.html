@@ -154,6 +154,7 @@
             const val = el.value.trim();
             const valid = testFn(val);
             const showErr = force || val.length > 0;
+            QA.exStart('form');
             el.classList.toggle('error', !valid && showErr);
             el.classList.toggle('valid', valid);
             err.classList.toggle('show', !valid && showErr);
@@ -167,6 +168,7 @@
             const err = document.getElementById('confirmError');
             const valid = confirm.length > 0 && pwd === confirm;
             const showErr = force || confirm.length > 0;
+            QA.exStart('form');
             el.classList.toggle('error', !valid && showErr);
             el.classList.toggle('valid', valid);
             err.classList.toggle('show', !valid && showErr);
@@ -177,24 +179,26 @@
             e.preventDefault();
 
             const fields = [
-                {id:'fullName', test: v => v.length >= 3},
-                {id:'email', test: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)},
-                {id:'password', test: v => v.length >= 8},
-                {id:'age', test: v => {const n=parseInt(v); return n>=18 && n<=120;}},
-                {id:'country', test: v => v !== ''},
+                {id:'fullName', reason:'name', test: v => v.length >= 3},
+                {id:'email', reason:'email', test: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)},
+                {id:'password', reason:'password', test: v => v.length >= 8},
+                {id:'age', reason:'number', test: v => {const n=parseInt(v); return n>=18 && n<=120;}},
+                {id:'country', reason:'select', test: v => v !== ''},
             ];
 
             let allValid = true;
+            const failed = [];
             fields.forEach(f => {
-                if (!validateField(f.id, f.test, true)) allValid = false;
+                if (!validateField(f.id, f.test, true)) { allValid = false; failed.push(f.reason); }
             });
-            if (!validateConfirm(true)) allValid = false;
+            if (!validateConfirm(true)) { allValid = false; failed.push('confirm'); }
 
             const skills = document.querySelectorAll('input[name="skills"]:checked');
             const skillsErr = document.getElementById('skillsError');
             if (skills.length === 0) {
                 skillsErr.classList.add('show');
                 allValid = false;
+                failed.push('skills');
             } else {
                 skillsErr.classList.remove('show');
             }
@@ -204,13 +208,17 @@
             if (!terms.checked) {
                 termsErr.classList.add('show');
                 allValid = false;
+                failed.push('terms');
             } else {
                 termsErr.classList.remove('show');
             }
 
             const gender = document.querySelector('input[name="gender"]:checked');
 
-            if (!allValid) return false;
+            if (!allValid) {
+                failed.forEach(function (r) { QA.track('qa:validate_fail', r); });
+                return false;
+            }
 
             const submitted = document.getElementById('submittedData');
             submitted.textContent = '';
@@ -227,6 +235,7 @@
             addLine('Skills: ', Array.from(skills).map(s => s.value).join(', '));
             document.getElementById('successBox').classList.add('show');
             document.getElementById('submitBtn').disabled = true;
+            QA.exDone('form');
             return false;
         }
 
